@@ -21,21 +21,18 @@
 <?php $pageType = 'collection'; require __DIR__ . '/includes/header.php'; ?>
 <main class="collections-hub">
   <section class="editorial-hero">
-    <img src="assets/images/shoot/editorial/partner.webp" alt="Fabius watch collections">
+    <img src="assets/images/shoot/revisions/collections-hero.jpg" alt="Fabius Lumina watch collection">
     <div class="editorial-hero-shade"></div>
-    <div class="editorial-hero-copy"><span>Fabius Collections</span><h1>Expressions<br>Of Time</h1><p>Discover mechanical presence, luminous precision and timepieces designed to accompany defining moments.</p></div>
+    <div class="editorial-hero-copy"><span>Fabius Collections</span><h1>Expressions<br>Of Time</h1><p>Discover distinctive craftsmanship, refined design and timepieces created to accompany life's defining moments.</p></div>
     <div class="editorial-scroll" aria-hidden="true"><i></i><span>Discover</span></div>
   </section>
   <section class="collection-directory">
-    <header class="pdp-reveal"><div><span>Explore The House</span><h2>Find Your<br><em>Expression</em></h2></div><p>Five distinct perspectives on time, united by considered materials, precise proportions, and enduring Fabius character.</p></header>
-    <div class="collection-directory-grid">
+    <header class="pdp-reveal"><div><span>Explore The House</span><h2>Find Your<br><em>Expression</em></h2></div><p>Two distinct collections, each offering three thoughtfully designed timepieces that bring together refined craftsmanship, considered materials and the distinctive character of FABIUS.</p></header>
+    <div class="collection-directory-grid collection-directory-grid--two">
       <?php
       $cards = [
-        ['Men’s Watches', 'Resolute architecture and exposed mechanics.', 'mens-watches.php', 'assets/images/shoot/home/category-men.webp'],
-        ['Women’s Watches', 'Radiant materials in refined proportions.', 'womens-watches.php', 'assets/images/shoot/home/category-women.webp'],
-        ['Automatic Watches', 'Mechanical energy revealed in motion.', 'automatic-watches.php', 'assets/images/shoot/home/collection-blue.webp'],
-        ['Quartz Watches', 'Quartz Slim precision with effortless elegance.', 'quartz-watches.php', 'assets/images/shoot/home/feature-campaign.webp'],
-        ['Limited Editions', 'Future chapters of exceptional rarity.', 'limited-editions.php', 'assets/images/shoot/editorial/partner.webp'],
+        ['Resolute / Men’s Collection', 'Three automatic timepieces highlighting mechanical movements, skeleton designs and distinctive features.', 'mens-watches.php', 'assets/images/shoot/home/category-men.webp'],
+        ['Lumina / Women’s Collection', 'Three quartz timepieces with slim movements, elegant 30mm proportions, mother-of-pearl dials and refined details.', 'womens-watches.php', 'assets/images/shoot/home/category-women.webp'],
       ];
       foreach ($cards as $cardIndex => $card): ?>
         <a class="directory-card pdp-reveal" href="<?= $card[2] ?>"><img src="<?= $card[3] ?>" alt="<?= htmlspecialchars($card[0]) ?> collection"><i class="directory-index">0<?= $cardIndex + 1 ?></i><div><span>Fabius Collection</span><h2><?= htmlspecialchars($card[0]) ?></h2><p><?= htmlspecialchars($card[1]) ?></p><b><span>Explore Collection</span><i aria-hidden="true">→</i></b></div></a>

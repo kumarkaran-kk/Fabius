@@ -37,8 +37,9 @@
 }
 
 .hero-slide {
-    background-size: 108.5% 100%;
-    background-position: left center
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat
 }
 
 .hero-copy-shared {
@@ -1037,6 +1038,12 @@
     overflow: hidden
 }
 
+/* The revised campaign photograph is supplied in the final banner ratio. */
+.manifesto {
+    background-size: 100% 100%, cover, cover;
+    background-position: center
+}
+
 .visit {
     --background: url('../images/shoot/home/visit.webp') !important;
     background-image: linear-gradient(rgba(0,0,0,.88), rgba(0,0,0,.82)), var(--background), var(--background)
@@ -1064,6 +1071,23 @@
     transition: opacity .22s ease;
     mask-image: radial-gradient(circle 155px at var(--spot-x) var(--spot-y), #000 0, #000 14%, rgba(0,0,0,.78) 40%, transparent 78%);
     -webkit-mask-image: radial-gradient(circle 155px at var(--spot-x) var(--spot-y), #000 0, #000 14%, rgba(0,0,0,.78) 40%, transparent 78%)
+}
+
+.manifesto:before {
+    background-size: cover, cover;
+    background-position: center
+}
+
+@media(max-width:560px) {
+    .manifesto {
+        background-size: 100% 100%, contain, cover;
+        background-position: center
+    }
+
+    .manifesto:before {
+        background-size: contain, cover;
+        background-position: center
+    }
 }
 
 .manifesto.is-spotlit:before,

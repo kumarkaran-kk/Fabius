@@ -33,7 +33,14 @@ $plainTitle = trim(strip_tags(str_replace('<br>', ' ', $page['title'])));
   require dirname(__DIR__) . '/includes/header.php'; ?>
   <main class="editorial-page editorial-page--<?= htmlspecialchars($pageKey) ?><?= !empty($page['compact']) ? ' editorial-page--compact' : '' ?>">
     <section class="editorial-hero">
-      <img src="<?= htmlspecialchars($page['hero']) ?>" alt="">
+      <?php if (!empty($page['hero_mobile'])): ?>
+        <picture>
+          <source media="(max-width: 700px)" srcset="<?= htmlspecialchars($page['hero_mobile']) ?>">
+          <img src="<?= htmlspecialchars($page['hero']) ?>" alt="">
+        </picture>
+      <?php else: ?>
+        <img src="<?= htmlspecialchars($page['hero']) ?>" alt="">
+      <?php endif; ?>
       <div class="editorial-hero-shade"></div>
       <div class="editorial-hero-copy"><span><?= htmlspecialchars($page['eyebrow']) ?></span>
         <h1><?= $page['title'] ?></h1>

@@ -51,7 +51,7 @@
     grid-column: 1;
     display: flex;
     justify-content: center;
-    gap: 14px;
+    gap: 0;
     width: 100%;
     min-width: 0;
     margin: 14px 0 0;
@@ -77,11 +77,15 @@
     height: 76px;
     flex: 0 0 76px;
     padding: 4px;
-    border: 1px solid #c5c8cb;
+    border: 1px solid #d6d8da;
     background: #fff;
     overflow: hidden;
     cursor: pointer;
     transition: border-color .2s, transform .2s
+}
+
+.gallery-thumbs button+button {
+    margin-left: -1px
 }
 
 .gallery-thumbs button:after {
@@ -97,6 +101,7 @@
 
 .gallery-thumbs button.is-active {
     border-color: #727b84;
+    z-index: 2;
     transform: translateY(-2px)
 }
 
@@ -107,7 +112,8 @@
 .gallery-thumbs img {
     width: 100%;
     height: 100%;
-    object-fit: cover
+    object-fit: contain;
+    background: #fff
 }
 
 .gallery-arrow {
@@ -1033,6 +1039,11 @@
     gap: clamp(20px, 2.5vw, 38px)
 }
 
+.related-grid--two {
+    max-width: 940px;
+    grid-template-columns: repeat(2, minmax(0, 1fr))
+}
+
 .related-card {
     position: relative;
     display: block;
@@ -1237,6 +1248,10 @@
     .related-grid {
         grid-template-columns: 1fr;
         gap: 24px
+    }
+
+    .related-grid--two {
+        grid-template-columns: 1fr
     }
 
     .related-card:last-child {
@@ -1500,4 +1515,74 @@
 
 .product-gallery figure img {
     object-fit: contain
+}
+
+/* Product-specific banner crops keep the watch clear of the editorial copy. */
+.product-page--resolute-brown .pdp-manifesto>img,
+.product-page--lumina-gold .pdp-manifesto>img,
+.product-page--lumina-rose-gold .pdp-manifesto>img,
+.product-page--lumina-silver .pdp-manifesto>img {
+    transform: translateX(16%) scale(1.1)
+}
+
+.product-page--resolute-brown .pdp-manifesto.is-visible>img,
+.product-page--lumina-gold .pdp-manifesto.is-visible>img,
+.product-page--lumina-rose-gold .pdp-manifesto.is-visible>img,
+.product-page--lumina-silver .pdp-manifesto.is-visible>img {
+    transform: translateX(16%) scale(1.06)
+}
+
+@media(max-width:560px) {
+    .product-page--resolute-brown .pdp-manifesto>img,
+    .product-page--lumina-gold .pdp-manifesto>img,
+    .product-page--lumina-rose-gold .pdp-manifesto>img,
+    .product-page--lumina-silver .pdp-manifesto>img,
+    .product-page--resolute-brown .pdp-manifesto.is-visible>img,
+    .product-page--lumina-gold .pdp-manifesto.is-visible>img,
+    .product-page--lumina-rose-gold .pdp-manifesto.is-visible>img,
+    .product-page--lumina-silver .pdp-manifesto.is-visible>img {
+        transform: translateX(8%) scale(1.08)
+    }
+}
+
+/* Complete-watch PDP banners: square campaign photography sits on the right
+   without cover-cropping the case, strap or bracelet. */
+.product-page--resolute-blue .pdp-manifesto>img,
+.product-page--lumina-gold .pdp-manifesto>img,
+.product-page--lumina-rose-gold .pdp-manifesto>img,
+.product-page--lumina-silver .pdp-manifesto>img,
+.product-page--resolute-blue .pdp-manifesto.is-visible>img,
+.product-page--lumina-gold .pdp-manifesto.is-visible>img,
+.product-page--lumina-rose-gold .pdp-manifesto.is-visible>img,
+.product-page--lumina-silver .pdp-manifesto.is-visible>img {
+    object-fit: contain;
+    object-position: right center;
+    transform: none
+}
+
+.product-page--resolute-blue .pdp-manifesto-shade,
+.product-page--lumina-gold .pdp-manifesto-shade,
+.product-page--lumina-rose-gold .pdp-manifesto-shade,
+.product-page--lumina-silver .pdp-manifesto-shade {
+    background: linear-gradient(90deg, #050505 0, #050505 39%, rgba(5,5,5,.96) 48%, rgba(5,5,5,.58) 62%, rgba(5,5,5,.12) 78%, rgba(5,5,5,0) 100%), linear-gradient(0deg, rgba(0,0,0,.34), transparent 55%)
+}
+
+@media(max-width:900px) {
+    .product-page--resolute-blue .pdp-manifesto>img,
+    .product-page--lumina-gold .pdp-manifesto>img,
+    .product-page--lumina-rose-gold .pdp-manifesto>img,
+    .product-page--lumina-silver .pdp-manifesto>img,
+    .product-page--resolute-blue .pdp-manifesto.is-visible>img,
+    .product-page--lumina-gold .pdp-manifesto.is-visible>img,
+    .product-page--lumina-rose-gold .pdp-manifesto.is-visible>img,
+    .product-page--lumina-silver .pdp-manifesto.is-visible>img {
+        object-position: center top
+    }
+
+    .product-page--resolute-blue .pdp-manifesto-shade,
+    .product-page--lumina-gold .pdp-manifesto-shade,
+    .product-page--lumina-rose-gold .pdp-manifesto-shade,
+    .product-page--lumina-silver .pdp-manifesto-shade {
+        background: linear-gradient(0deg, rgba(5,5,5,.98) 0, rgba(5,5,5,.82) 42%, rgba(5,5,5,.16) 76%, rgba(5,5,5,0) 100%)
+    }
 }

@@ -16,9 +16,20 @@
     color: #fff
 }
 
-.editorial-hero>img {
+.editorial-hero>img,
+.editorial-hero>picture,
+.editorial-hero>picture>img {
     width: 100%;
     height: 100%;
+}
+
+.editorial-hero>picture {
+    display: block
+}
+
+.editorial-hero>img,
+.editorial-hero>picture>img {
+    display: block;
     object-fit: cover;
     object-position: center
 }
@@ -477,6 +488,17 @@
     }
 }
 
+@media(max-width:700px) {
+    .editorial-page--shipping .editorial-hero>picture {
+        background: #211e1d
+    }
+
+    .editorial-page--shipping .editorial-hero>picture>img {
+        object-fit: contain;
+        object-position: center top
+    }
+}
+
 @media(max-width:560px) {
     .editorial-sections article.editorial-section--plain {
         display: block
@@ -493,5 +515,107 @@
     .editorial-links a span,
     .faq-list summary span {
         transition: none
+    }
+}
+
+/* The supplied revision banners already include a text-safe left side. */
+@media(min-width:901px) {
+    .editorial-page--house .editorial-hero>img,
+    .editorial-page--privacy .editorial-hero>img,
+    .editorial-page--warranty .editorial-hero>img {
+        position: static;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center
+    }
+
+    .editorial-page--house .editorial-hero-shade,
+    .editorial-page--privacy .editorial-hero-shade,
+    .editorial-page--warranty .editorial-hero-shade {
+        background: linear-gradient(90deg, #050505 0, #050505 32%, rgba(5, 5, 5, .94) 43%, rgba(5, 5, 5, .46) 68%, rgba(5, 5, 5, .08) 100%), linear-gradient(0deg, rgba(0, 0, 0, .42), transparent 55%)
+    }
+
+    .editorial-page--philosophy .editorial-hero>img,
+    .editorial-page--craftsmanship .editorial-hero>img,
+    .editorial-page--timekeeping .editorial-hero>img,
+    .editorial-page--care .editorial-hero>img,
+    .editorial-page--faqs .editorial-hero>img,
+    .editorial-page--contact .editorial-hero>img,
+    .editorial-page--shipping .editorial-hero>img,
+    .editorial-page--returns .editorial-hero>img {
+        object-position: center;
+        transform: none
+    }
+
+    .editorial-page--timekeeping .editorial-hero-copy {
+        width: min(680px, 56vw)
+    }
+
+    .editorial-page--timekeeping .editorial-hero h1 {
+        max-width: 680px;
+        font-size: clamp(44px, 4vw, 64px);
+        text-align: left;
+        transform: none
+    }
+
+}
+
+@media(max-width:900px) {
+    .editorial-page--house .editorial-hero>img,
+    .editorial-page--philosophy .editorial-hero>img,
+    .editorial-page--craftsmanship .editorial-hero>img,
+    .editorial-page--timekeeping .editorial-hero>img,
+    .editorial-page--care .editorial-hero>img,
+    .editorial-page--warranty .editorial-hero>img,
+    .editorial-page--faqs .editorial-hero>img,
+    .editorial-page--contact .editorial-hero>img,
+    .editorial-page--privacy .editorial-hero>img,
+    .editorial-page--shipping .editorial-hero>img,
+    .editorial-page--returns .editorial-hero>img {
+        object-position: 72% center
+    }
+}
+
+/* The shipping page has purpose-built desktop and mobile editorial crops, so
+   the complete watch remains visible without contain-mode bands or framing. */
+.editorial-page--shipping .editorial-hero {
+    height: min(50vw, calc(100svh - 82px));
+    min-height: 560px;
+    max-height: 820px
+}
+
+.editorial-page--shipping .editorial-hero>picture>img {
+    object-position: center;
+    transform: none
+}
+
+.editorial-page--shipping .editorial-hero-shade {
+    background: linear-gradient(90deg, rgba(3,3,3,.34) 0, rgba(3,3,3,.18) 42%, transparent 68%), linear-gradient(0deg, rgba(0,0,0,.25), transparent 55%)
+}
+
+.editorial-page--shipping .editorial-hero-copy {
+    width: min(690px, 45vw)
+}
+
+@media(max-width:900px) {
+    .editorial-page--shipping .editorial-hero {
+        height: min(125vw, 760px);
+        min-height: 650px
+    }
+
+    .editorial-page--shipping .editorial-hero>picture>img {
+        object-position: center
+    }
+
+    .editorial-page--shipping .editorial-hero-shade {
+        background: linear-gradient(0deg, rgba(4,4,4,.3) 0, rgba(4,4,4,.12) 46%, transparent 72%)
+    }
+
+    .editorial-page--shipping .editorial-hero-copy {
+        top: auto;
+        bottom: 90px;
+        width: 78vw;
+        transform: none
     }
 }

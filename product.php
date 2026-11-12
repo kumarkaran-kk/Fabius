@@ -5,7 +5,10 @@ $product = fabius_product($slug) ?? fabius_product('resolute-black');
 $isQuartz = ($product['product_data']['Movement'] ?? '') === 'Quartz Slim';
 $productCollectionUrl = $product['audience'] === 'women' ? 'womens-watches.php' : 'mens-watches.php';
 $productCollectionLabel = $product['audience'] === 'women' ? "Explore Women's Collection" : "Explore Men's Collection";
-$relatedProducts = array_slice(array_values(array_filter(array_map(fn($itemSlug, $item) => ['slug' => $itemSlug] + $item, array_keys(fabius_catalog()), array_values(fabius_catalog())), fn($item) => $item['slug'] !== $product['slug'])), 0, 3);
+$relatedProducts = array_values(array_filter(
+  array_map(fn($itemSlug, $item) => ['slug' => $itemSlug] + $item, array_keys(fabius_catalog()), array_values(fabius_catalog())),
+  fn($item) => $item['slug'] !== $product['slug'] && $item['audience'] === $product['audience']
+));
 ?>
 <!doctype html>
 <html lang="en">
@@ -28,7 +31,7 @@ $relatedProducts = array_slice(array_values(array_filter(array_map(fn($itemSlug,
 <body>
   <?php $pageType = 'product'; require __DIR__ . '/includes/header.php'; ?>
 
-  <main>
+  <main class="product-page product-page--<?= htmlspecialchars($product['slug']) ?>">
     <section class="product-hero">
       <div class="product-gallery">
         <button class="gallery-arrow gallery-prev" aria-label="Previous image">←</button>
@@ -69,7 +72,7 @@ $relatedProducts = array_slice(array_values(array_filter(array_map(fn($itemSlug,
       </div>
     </section>
 
-    <section class="pdp-manifesto pdp-reveal">
+    <section class="pdp-manifesto pdp-reveal" id="product-story">
       <img src="<?= htmlspecialchars($product['hero_image']) ?>" alt="Fabius <?= htmlspecialchars($product['name']) ?> in a dramatic setting">
       <div class="pdp-manifesto-shade"></div>
       <div class="pdp-manifesto-copy">
@@ -95,7 +98,7 @@ $relatedProducts = array_slice(array_values(array_filter(array_map(fn($itemSlug,
 
     <section class="related pdp-reveal">
       <header><h2><em>Related</em> Products</h2></header>
-      <div class="related-grid">
+      <div class="related-grid<?= count($relatedProducts) === 2 ? ' related-grid--two' : '' ?>">
         <?php foreach ($relatedProducts as $related): ?>
         <a class="related-card" href="product.php?slug=<?= urlencode($related['slug']) ?>">
           <div class="related-visual"><img src="<?= htmlspecialchars($related['gallery'][0]) ?>" alt="Fabius <?= htmlspecialchars($related['name']) ?>"><span class="related-badge">New</span></div>

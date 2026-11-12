@@ -19,7 +19,7 @@
     if (!mobileNav?.classList.contains('is-open')) return;
     if (!mobileNav.contains(event.target) && !menuButton.contains(event.target)) closeMainMenu();
   });
-  const categoryLabels = ['Mens Watches', 'Ladies Watches'];
+  const categoryLabels = ["Men's Watches", "Women's Watches"];
   document.querySelectorAll('.category-card').forEach((card, index) => {
     const title = document.createElement('strong');
     title.textContent = categoryLabels[index];
@@ -215,6 +215,18 @@
 
   document.querySelectorAll('.model-card').forEach((card, index) => {
     card.classList.add('model-card--' + index);
+    card.addEventListener('pointermove', event => {
+      if (window.matchMedia('(hover: none)').matches) return;
+      const bounds = card.getBoundingClientRect();
+      const x = Math.max(0, Math.min(100, ((event.clientX - bounds.left) / bounds.width) * 100));
+      const y = Math.max(0, Math.min(100, ((event.clientY - bounds.top) / bounds.height) * 100));
+      card.style.setProperty('--model-spot-x', `${x}%`);
+      card.style.setProperty('--model-spot-y', `${y}%`);
+    });
+    card.addEventListener('pointerleave', () => {
+      card.style.setProperty('--model-spot-x', '50%');
+      card.style.setProperty('--model-spot-y', '48%');
+    });
     const modelName = card.querySelector(':scope > span');
     if (modelName) modelName.textContent = card.dataset.modelName;
     const data = JSON.parse(card.dataset.product || '{}');

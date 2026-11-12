@@ -14,3 +14,16 @@
 @media(max-width:480px){.collection-directory{padding:76px 18px 92px}.collection-directory>header{margin-bottom:45px}.collection-directory>header h2{font-size:43px}.collection-directory>header>p{font-size:13px}.directory-card,.directory-card:nth-child(n){min-height:470px}.directory-card>div{left:24px;right:24px;bottom:26px}.directory-card h2,.directory-card:nth-child(2) h2,.directory-card:nth-child(3) h2{font-size:29px}.directory-index{right:22px;top:21px}.directory-card b{width:100%}}
 @media(hover:none){.directory-card:after{background:linear-gradient(0deg,rgba(4,7,10,.96),rgba(4,7,10,.55) 42%,rgba(4,7,10,.08) 75%)}}
 @media(prefers-reduced-motion:reduce){.directory-card,.directory-card>img,.directory-card b,.directory-card b>i{transition:none}}
+
+/* FABIUS currently has two collections: Resolute and Lumina. */
+.collection-directory-grid--two{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(520px,650px)}
+.collection-directory-grid--two .directory-card:nth-child(1),.collection-directory-grid--two .directory-card:nth-child(2){grid-column:auto;grid-row:1;min-height:0}
+.collection-directory-grid--two .directory-card:nth-child(2)>div{bottom:clamp(28px,3vw,48px)}
+.collection-directory-grid--two .directory-card:nth-child(2) h2{font-size:clamp(27px,2.65vw,44px)}
+.collection-directory-grid--two .directory-card:nth-child(2) p{display:block}
+.collection-directory-grid--two .directory-card:nth-child(2) b{display:flex;width:min(230px,100%);height:48px;margin-top:23px;padding:0 17px;border:1px solid rgba(200,167,95,.62)}
+.collection-directory-grid--two .directory-card:nth-child(2) b>i{margin-left:auto}
+@media(max-width:760px){.collection-directory-grid--two{grid-template-columns:1fr;grid-template-rows:none}.collection-directory-grid--two .directory-card:nth-child(1),.collection-directory-grid--two .directory-card:nth-child(2){grid-row:auto;min-height:470px}}
+
+@media(min-width:901px){.collections-hub>.editorial-hero>img{object-position:center;transform:none}}
+@media(max-width:900px){.collections-hub>.editorial-hero>img{object-position:72% center}}

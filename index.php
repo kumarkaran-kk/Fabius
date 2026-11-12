@@ -5,15 +5,15 @@ $imageBase = 'assets/images/shoot/';
 $sitePath = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '/')), '/');
 $cssAssetUrl = static fn(string $path): string => ($sitePath === '' ? '' : $sitePath) . '/' . ltrim($path, '/');
 $assets = [
-  'hero_01' => $imageBase . 'home/hero-resolute-blue-wide.jpg',
-  'hero_02' => $imageBase . 'home/hero-02.webp',
-  'hero_03' => $imageBase . 'home/hero-03.webp',
+  'hero_01' => $imageBase . 'home/1Banner_First_Home_Page-2400.jpeg',
+  'hero_02' => $imageBase . 'home/hero-resolute-brown-hq.jpg',
+  'hero_03' => $imageBase . 'home/hero-resolute-black-hq.jpg',
   'hero_mobile_01' => $imageBase . 'home/hero-resolute-blue-mobile.jpg',
   'hero_mobile_02' => $imageBase . 'home/hero-resolute-brown-mobile.jpg',
   'hero_mobile_03' => $imageBase . 'home/hero-resolute-black-mobile.jpg',
   'promo_men' => $imageBase . 'home/category-men.webp',
   'promo_women' => $imageBase . 'home/category-women.webp',
-  'banner' => $imageBase . 'home/manifesto.webp',
+  'banner' => $imageBase . 'revisions/home-manifesto.jpg',
   'visit_banner' => $imageBase . 'home/visit.webp',
   'feature' => $imageBase . 'home/feature-campaign.webp',
   'feature_watch' => $imageBase . 'home/feature-watch-cutout.webp',
@@ -31,9 +31,9 @@ $heroSlides = array_map(function ($slide) use ($catalog) {
 
 $collections = array_map(fn($slug) => ['slug' => $slug, 'image_url' => $catalog[$slug]['collection_image'], 'tone' => $catalog[$slug]['tone'], 'copy' => $catalog[$slug]['description']], ['resolute-black', 'resolute-blue', 'resolute-brown']);
 $models = array_map(function ($slug, $product) {
-  $modelImage = $product['audience'] === 'men'
+  $modelImage = $product['home_model_image'] ?? ($product['audience'] === 'men'
     ? $product['gallery'][array_key_last($product['gallery'])]
-    : $product['model_image'];
+    : $product['model_image']);
   return ['slug' => $slug, 'model_image' => $modelImage] + $product;
 }, array_keys($catalog), array_values($catalog));
 ?>
@@ -44,7 +44,7 @@ $models = array_map(function ($slug, $product) {
   <?php require __DIR__ . '/includes/gtm-head.php'; ?>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Fabius precision watches — crafted for those who value every moment.">
+  <meta name="description" content="Fabius precision watches, crafted for those who value every moment.">
   <title>Fabius Watches</title>
   <link rel="icon" href="assets/brand/fabius-logo.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -84,7 +84,7 @@ $models = array_map(function ($slug, $product) {
       <a class="category-card" href="womens-watches.php"><img src="<?= $assets['promo_women'] ?>" alt="Woman wearing a rose-gold Fabius watch" width="1400" height="933" loading="lazy" decoding="async"><span>More</span></a>
     </section>
 
-    <section class="manifesto dark-visual reveal" style="--background:url('<?= htmlspecialchars($cssAssetUrl($assets['banner']), ENT_QUOTES) ?>')">
+    <section class="manifesto dark-visual reveal" id="manifesto" style="--background:url('<?= htmlspecialchars($cssAssetUrl($assets['banner']), ENT_QUOTES) ?>')">
       <h2><strong>Crafted</strong> <em>for</em><br><strong>those</strong> <em>who</em> <strong>value</strong><br><em>Every</em> <strong>moment</strong></h2>
     </section>
 
@@ -119,24 +119,12 @@ $models = array_map(function ($slug, $product) {
       </div>
     </section>
 
-    <section class="vanguard reveal">
-      <h2>Eclipse<br>Vanguard</h2>
-      <p>A bold design with shadowy tones and cutting-edge features</p>
-    </section>
-
     <section class="feature" id="story">
       <div class="feature-image reveal"><img src="<?= $assets['feature'] ?>" alt="Fabius Lumina gold watch campaign"></div>
       <img class="feature-watch" src="<?= $assets['feature_watch'] ?>" alt="Fabius Lumina Gold watch" loading="lazy" decoding="async">
       <div class="feature-copy reveal">
-        <h2>Small pleasures<br>from Fabius</h2>
-        <p>We create considered timepieces where precision, purpose and enduring design become part of life’s defining moments.</p><a class="button" href="house-of-fabius.php">Our Story</a>
-      </div>
-    </section>
-
-    <section class="visit dark-visual reveal" style="--background:url('<?= htmlspecialchars($cssAssetUrl($assets['visit_banner']), ENT_QUOTES) ?>')">
-      <div>
-        <h2><em>Your</em> Specialist<br>Watch <em>Store</em></h2>
-        <p>Need a closer look? Come visit us in store</p><a class="button button-light" href="#footer">Discover</a>
+        <h2>An Expression of Time<br>by Fabius</h2>
+        <p>Every detail reflects our pursuit of precision, thoughtful design and timeless sophistication.</p><a class="button" href="house-of-fabius.php">Our Story</a>
       </div>
     </section>
 

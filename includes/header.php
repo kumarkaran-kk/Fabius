@@ -6,9 +6,9 @@ if (!function_exists('fabius_drawer_navigation')) {
   function fabius_drawer_navigation(): void { ?>
     <a class="nav-home" href="index.php">Home</a>
     <div class="nav-group"><a href="house-of-fabius.php">The House of FABIUS</a><div><a href="our-philosophy.php">Our Philosophy</a><a href="craftsmanship.php">Craftsmanship</a><a href="art-of-timekeeping.php">The Art of Timekeeping</a></div></div>
-    <div class="nav-group"><a href="collections.php">Collections</a><div><a href="mens-watches.php">Men’s</a><a href="womens-watches.php">Women’s</a><a href="automatic-watches.php">Automatic</a><a href="quartz-watches.php">Quartz</a><a href="limited-editions.php">Limited Editions</a></div></div>
+    <div class="nav-group"><a href="collections.php">Collections</a><div><a href="mens-watches.php">Men’s / Resolute</a><a href="womens-watches.php">Women’s / Lumina</a></div></div>
     <div class="nav-group"><a href="watch-care-guide.php">Care &amp; Service</a><div><a href="warranty-service.php">Warranty &amp; Service</a><a href="faqs.php">FAQs</a></div></div>
-    <a href="become-a-partner.php">Become a Partner</a><a href="contact.php">Contact</a>
+    <a href="contact.php">Contact</a>
   <?php }
 }
 ?>

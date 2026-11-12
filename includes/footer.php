@@ -8,7 +8,7 @@
     <nav class="footer-column" aria-labelledby="footer-house-title">
       <span class="footer-section-icon footer-house-icon" aria-hidden="true"></span>
       <h3 id="footer-house-title">The House</h3><i class="footer-title-rule" aria-hidden="true"></i>
-      <a href="house-of-fabius.php">Our Story</a><a href="our-philosophy.php">Our Philosophy</a><a href="craftsmanship.php">Craftsmanship</a><a href="art-of-timekeeping.php">The Art of Timekeeping</a><a href="become-a-partner.php">Become a Partner</a>
+      <a href="house-of-fabius.php">Our Story</a><a href="our-philosophy.php">Our Philosophy</a><a href="craftsmanship.php">Craftsmanship</a><a href="art-of-timekeeping.php">The Art of Timekeeping</a>
     </nav>
     <nav class="footer-column" aria-labelledby="footer-collections-title">
       <span class="footer-section-icon footer-watch-icon" aria-hidden="true"><svg viewBox="0 0 32 44" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -18,7 +18,7 @@
           <path d="M16 18v4l3 2M27 17h3v6h-3" />
         </svg></span>
       <h3 id="footer-collections-title">Collections</h3><i class="footer-title-rule" aria-hidden="true"></i>
-      <a href="collections.php">All Collections</a><a href="mens-watches.php">Men’s Watches</a><a href="womens-watches.php">Women’s Watches</a><a href="automatic-watches.php">Automatic</a><a href="quartz-watches.php">Quartz</a><a href="limited-editions.php">Limited Editions</a>
+      <a href="collections.php">All Collections</a><a href="mens-watches.php">Resolute / Men’s Watches</a><a href="womens-watches.php">Lumina / Women’s Watches</a>
     </nav>
     <nav class="footer-column" aria-labelledby="footer-care-title">
       <span class="footer-section-icon footer-care-icon" aria-hidden="true"></span>
