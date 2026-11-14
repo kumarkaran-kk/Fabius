@@ -6,6 +6,13 @@
     will-change: transform
 }
 
+@media (min-width:561px) {
+    .hero-slide[data-slug="resolute-brown"] {
+        background-image: linear-gradient(180deg, rgba(8, 4, 1, .38) 0, transparent 23%), linear-gradient(90deg, rgba(9, 5, 2, .72) 0, rgba(20, 10, 3, .5) 30%, rgba(20, 10, 3, .12) 55%, transparent 72%), var(--hero);
+        background-position: center center
+    }
+}
+
 .hero-slide.is-active {
     transform: translateX(0);
     z-index: 2
@@ -1100,4 +1107,253 @@
     .visit:before {
         transition: none
     }
+}
+
+/* Watch-only Resolute cards: calibrated against the matching front-facing
+   product PNGs. SVG leaders keep every right angle anchored to the product. */
+.model-card--0,
+.model-card--1,
+.model-card--2 {
+    background: #fff
+}
+
+.model-card--0 img,
+.model-card--1 img,
+.model-card--2 img {
+    object-fit: contain;
+    object-position: center;
+    filter: none;
+    transform: none
+}
+
+.model-card--0:hover img,
+.model-card--1:hover img,
+.model-card--2:hover img {
+    filter: none;
+    transform: none
+}
+
+.model-card--0:before,
+.model-card--1:before,
+.model-card--2:before {
+    background: radial-gradient(circle 31cqw at var(--model-spot-x) var(--model-spot-y), rgba(182, 138, 71, .12), transparent 72%);
+    opacity: 0
+}
+
+.model-card--0:hover:before,
+.model-card--1:hover:before,
+.model-card--2:hover:before {
+    opacity: 1
+}
+
+.model-card--0>span,
+.model-card--1>span,
+.model-card--2>span {
+    top: auto;
+    bottom: 2.4%;
+    color: #171717;
+    font-size: clamp(14px, 1.35vw, 25px);
+    text-shadow: 0 1px 0 rgba(255, 255, 255, .9)
+}
+
+.model-tech--0,
+.model-tech--1,
+.model-tech--2 {
+    color: #171717;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, .95)
+}
+
+.model-tech--0 b:before,
+.model-tech--0 b:after,
+.model-tech--1 b:before,
+.model-tech--1 b:after,
+.model-tech--2 b:before,
+.model-tech--2 b:after,
+.model-tech--3 b:before,
+.model-tech--3 b:after,
+.model-tech--4 b:before,
+.model-tech--4 b:after,
+.model-tech--5 b:before,
+.model-tech--5 b:after {
+    display: none
+}
+
+.model-tech--0 b[data-feature],
+.model-tech--1 b[data-feature],
+.model-tech--2 b[data-feature],
+.model-tech--3 b[data-feature],
+.model-tech--4 b[data-feature],
+.model-tech--5 b[data-feature] {
+    right: auto;
+    bottom: auto
+}
+
+.model-tech--0 b[data-feature="strap"],
+.model-tech--1 b[data-feature="strap"],
+.model-tech--2 b[data-feature="strap"] {
+    left: 3%;
+    top: 5.5%;
+    width: 33%
+}
+
+.model-tech--0 b[data-feature="case"],
+.model-tech--1 b[data-feature="case"],
+.model-tech--2 b[data-feature="case"] {
+    left: 1%;
+    top: 28.5%;
+    width: 23%
+}
+
+.model-tech--0 b[data-feature="movement"],
+.model-tech--1 b[data-feature="movement"],
+.model-tech--2 b[data-feature="movement"] {
+    left: auto;
+    right: 1.5%;
+    top: 10%;
+    width: 30%
+}
+
+.model-tech--0 b[data-feature="glass"],
+.model-tech--1 b[data-feature="glass"],
+.model-tech--2 b[data-feature="glass"] {
+    left: 1%;
+    top: 69.5%;
+    bottom: auto;
+    width: 35%
+}
+
+.model-tech--0 b[data-feature="water"],
+.model-tech--1 b[data-feature="water"],
+.model-tech--2 b[data-feature="water"] {
+    left: 69%;
+    right: auto;
+    top: 76%;
+    bottom: auto;
+    width: 19%
+}
+
+.model-tech--3 b[data-feature="case"],
+.model-tech--4 b[data-feature="case"],
+.model-tech--5 b[data-feature="case"] {
+    left: 3%;
+    top: 7%;
+    width: 35%
+}
+
+.model-tech--3 b[data-feature="movement"],
+.model-tech--4 b[data-feature="movement"],
+.model-tech--5 b[data-feature="movement"] {
+    left: auto;
+    right: 2%;
+    top: 11%;
+    width: 30%
+}
+
+.model-tech--3 b[data-feature="glass"],
+.model-tech--4 b[data-feature="glass"],
+.model-tech--5 b[data-feature="glass"] {
+    left: 1%;
+    top: 70%;
+    width: 36%
+}
+
+.model-tech--3 b[data-feature="water"],
+.model-tech--4 b[data-feature="water"],
+.model-tech--5 b[data-feature="water"] {
+    left: 69%;
+    top: 73%;
+    width: 18%
+}
+
+.model-tech--3 .model-leaders,
+.model-tech--4 .model-leaders,
+.model-tech--5 .model-leaders {
+    stroke: rgba(255, 255, 255, .96)
+}
+
+.model-tech--4 {
+    color: #181412;
+    text-shadow: 0 1px 3px rgba(255, 255, 255, .9)
+}
+
+.model-card--3>span,
+.model-card--5>span {
+    color: #fff;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, .85)
+}
+
+.model-card--4>span {
+    color: #181412;
+    text-shadow: 0 1px 6px rgba(255, 255, 255, .8)
+}
+
+.model-leaders {
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    fill: none;
+    stroke: #9b732f;
+    stroke-width: 1.5;
+    stroke-linecap: square;
+    stroke-linejoin: miter;
+    vector-effect: non-scaling-stroke
+}
+
+.model-leaders polyline {
+    opacity: 0;
+    transition: opacity .3s ease
+}
+
+.model-leaders polyline:nth-child(2) {
+    transition-delay: .06s
+}
+
+.model-leaders polyline:nth-child(3) {
+    transition-delay: .12s
+}
+
+.model-leaders polyline:nth-child(4) {
+    transition-delay: .18s
+}
+
+.model-leaders polyline:nth-child(5) {
+    transition-delay: .24s
+}
+
+.model-card:hover .model-tech b[data-feature="strap"] {
+    transition-delay: 0s
+}
+
+.model-card:hover .model-tech b[data-feature="case"] {
+    transition-delay: .05s
+}
+
+.model-card:hover .model-tech b[data-feature="movement"] {
+    transition-delay: .1s
+}
+
+.model-card:hover .model-tech b[data-feature="glass"] {
+    transition-delay: .15s
+}
+
+.model-card:hover .model-tech b[data-feature="water"] {
+    transition-delay: .2s
+}
+
+.model-card:hover .model-leaders polyline {
+    opacity: 1
+}
+
+.model-card:focus-visible .model-tech,
+.model-card:focus-visible .model-tech b,
+.model-card:focus-visible>span {
+    opacity: 1;
+    transform: none
+}
+
+.model-card:focus-visible .model-leaders polyline {
+    opacity: 1
 }

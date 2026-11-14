@@ -530,10 +530,13 @@
         object-position: center
     }
 
-    .editorial-page--house .editorial-hero-shade,
-    .editorial-page--privacy .editorial-hero-shade,
-    .editorial-page--warranty .editorial-hero-shade {
+    .editorial-page--privacy .editorial-hero-shade {
         background: linear-gradient(90deg, #050505 0, #050505 32%, rgba(5, 5, 5, .94) 43%, rgba(5, 5, 5, .46) 68%, rgba(5, 5, 5, .08) 100%), linear-gradient(0deg, rgba(0, 0, 0, .42), transparent 55%)
+    }
+
+    .editorial-page--house .editorial-hero-shade,
+    .editorial-page--warranty .editorial-hero-shade {
+        background: linear-gradient(90deg, #050505 0, #050505 34%, rgba(5, 5, 5, .96) 37%, rgba(5, 5, 5, .74) 43%, rgba(5, 5, 5, .42) 51%, rgba(5, 5, 5, .16) 61%, transparent 75%), linear-gradient(0deg, rgba(0, 0, 0, .18), transparent 48%)
     }
 
     .editorial-page--philosophy .editorial-hero>img,
@@ -617,5 +620,10 @@
         bottom: 90px;
         width: 78vw;
         transform: none
+    }
+
+    .editorial-page--house .editorial-hero-shade,
+    .editorial-page--warranty .editorial-hero-shade {
+        background: linear-gradient(0deg, rgba(0, 0, 0, .78) 0, rgba(0, 0, 0, .38) 42%, rgba(0, 0, 0, .08) 72%, transparent 100%)
     }
 }

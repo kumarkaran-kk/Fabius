@@ -23,9 +23,9 @@ function fabius_catalog(): array
             'retail_url' => 'https://www.indiekonnect.com/shop/product/24',
             'subtitle' => 'Automatic · 42mm · Leather', 'search' => 'resolute black automatic skeleton leather stainless steel men',
             'description' => 'Bold 42mm skeleton watch with exposed mechanics, sapphire crystal and a black leather strap. Built for strength, precision and the man who thrives under pressure.',
-            'model_image' => $home . 'model-black.webp', 'collection_image' => $home . 'collection-brown.webp', 'collection_card_image' => $base . 'revisions/collections-resolute-black.jpg', 'hero_image' => $home . 'hero-03.webp',
+            'model_image' => $home . 'model-black.webp', 'home_model_image' => $home . 'model-resolute-black.png', 'collection_image' => $home . 'collection-brown.webp', 'collection_card_image' => $base . 'revisions/collections-resolute-black.jpg', 'hero_image' => $home . 'hero-03.webp',
             'gallery' => [$products . 'resolute-black-05.webp', $products . 'resolute-black-03.webp', $products . 'resolute-black-02.webp', $products . 'resolute-black-01.webp', $products . 'resolute-black-04.webp'],
-            'product_data' => ['Movement' => 'Automatic', 'Case Size' => '42mm', 'Strap Material' => 'Leather', 'Water Resistance' => '5ATM', 'Glass' => 'Flat Sapphire Crystal'],
+            'product_data' => ['Movement' => 'Automatic', 'Case Size' => '42mm', 'Case Material' => 'Stainless Steel', 'Strap Material' => 'Leather', 'Water Resistance' => '5ATM', 'Glass' => 'Flat Sapphire Crystal'],
             'specs' => array_replace_recursive($commonResoluteSpecs, ['Dial & Hands' => ['Dial color' => 'Black'], 'Strap' => ['Color' => 'Black']]),
         ],
         'resolute-blue' => [
@@ -33,9 +33,9 @@ function fabius_catalog(): array
             'retail_url' => 'https://www.indiekonnect.com/shop/product/26',
             'subtitle' => 'Automatic · 42mm · Leather', 'search' => 'resolute blue automatic skeleton leather stainless steel men nautical',
             'description' => 'A bold 42mm skeleton watch with nautical blue accents, exposed mechanics and a textured leather strap. Made for strength, precision and adventure.',
-            'model_image' => $home . 'model-blue.webp', 'home_model_image' => $base . 'revisions/home-model-resolute-blue.jpg', 'collection_image' => $home . 'collection-blue.webp', 'collection_card_image' => $base . 'revisions/collections-resolute-blue.jpg', 'hero_image' => $products . 'resolute-blue-03.webp',
+            'model_image' => $home . 'model-blue.webp', 'home_model_image' => $home . 'model-resolute-blue.png', 'collection_image' => $home . 'collection-blue.webp', 'collection_card_image' => $base . 'revisions/collections-resolute-blue.jpg', 'hero_image' => $products . 'resolute-blue-03.webp',
             'gallery' => [$products . 'resolute-blue-05.webp', $products . 'resolute-blue-04.webp', $products . 'resolute-blue-02.webp', $products . 'resolute-blue-03.webp', $products . 'resolute-blue-01.webp'],
-            'product_data' => ['Movement' => 'Automatic', 'Case Size' => '42mm', 'Strap Material' => 'Leather', 'Water Resistance' => '5ATM', 'Glass' => 'Flat Sapphire Crystal'],
+            'product_data' => ['Movement' => 'Automatic', 'Case Size' => '42mm', 'Case Material' => 'Stainless Steel', 'Strap Material' => 'Leather', 'Water Resistance' => '5ATM', 'Glass' => 'Flat Sapphire Crystal'],
             'specs' => array_replace_recursive($commonResoluteSpecs, ['Dial & Hands' => ['Dial color' => 'Blue'], 'Strap' => ['Color' => 'Blue']]),
         ],
         'resolute-brown' => [
@@ -43,9 +43,9 @@ function fabius_catalog(): array
             'retail_url' => 'https://www.indiekonnect.com/shop/product/25',
             'subtitle' => 'Automatic · 42mm · Gold Plated', 'search' => 'resolute brown automatic skeleton leather gold plated men',
             'description' => 'A vintage-inspired 42mm skeleton watch with a golden bezel, exposed movement and a rich brown leather strap. Built for endurance and timeless style.',
-            'model_image' => $home . 'model-brown.webp', 'home_model_image' => $base . 'revisions/home-model-resolute-brown.jpg', 'collection_image' => $home . 'collection-black.webp', 'collection_card_image' => $base . 'revisions/collections-resolute-brown.jpg', 'hero_image' => $home . 'hero-02.webp',
+            'model_image' => $home . 'model-brown.webp', 'home_model_image' => $home . 'model-resolute-brown.png', 'collection_image' => $home . 'collection-black.webp', 'collection_card_image' => $base . 'revisions/collections-resolute-brown.jpg', 'hero_image' => $home . 'hero-02.webp',
             'gallery' => [$products . 'resolute-brown-05.webp', $products . 'resolute-brown-04.webp', $products . 'resolute-brown-02.webp', $products . 'resolute-brown-01.webp', $products . 'resolute-brown-03.webp'],
-            'product_data' => ['Movement' => 'Automatic', 'Case Size' => '42mm', 'Strap Material' => 'Leather', 'Water Resistance' => '5ATM', 'Glass' => 'Flat Sapphire Crystal'],
+            'product_data' => ['Movement' => 'Automatic', 'Case Size' => '42mm', 'Case Material' => 'Stainless Steel|!(Gold Plated Bezel)', 'Strap Material' => 'Leather', 'Water Resistance' => '5ATM', 'Glass' => 'Flat Sapphire Crystal'],
             'specs' => array_replace_recursive($commonResoluteSpecs, ['Dial & Hands' => ['Dial color' => 'Silver and gold'], 'Strap' => ['Color' => 'Brown']]),
         ],
         'lumina-gold' => [
@@ -54,7 +54,7 @@ function fabius_catalog(): array
             'subtitle' => 'Quartz Slim · 30mm', 'search' => 'lumina gold quartz slim 30mm women mother pearl bracelet',
             'description' => 'A luminous gold-plated 30mm timepiece with a mother-of-pearl dial, crystal hour markers, and refined integrated bracelet.',
             'model_image' => $home . 'model-gold.webp', 'collection_image' => $home . 'model-gold.webp', 'hero_image' => $products . 'lumina-gold-01.webp',
-            'gallery' => [$products . 'lumina-gold-05.webp', $products . 'lumina-gold-04.webp', $products . 'lumina-gold-02.webp', $products . 'lumina-gold-01.webp', $products . 'lumina-gold-03.webp'], 'product_data' => ['Movement' => 'Quartz Slim', 'Case Size' => '30mm', 'Bracelet' => 'Stainless Steel', 'Water Resistance' => '5ATM', 'Glass' => 'Flat Sapphire Crystal'],
+            'gallery' => [$products . 'lumina-gold-05.webp', $products . 'lumina-gold-04.webp', $products . 'lumina-gold-02.webp', $products . 'lumina-gold-01.webp', $products . 'lumina-gold-03.webp'], 'product_data' => ['Movement' => 'Quartz Slim', 'Case Size' => '30mm', 'Case Material' => 'Stainless Steel|!(Gold Plated)', 'Bracelet' => 'Stainless Steel', 'Water Resistance' => '5ATM', 'Glass' => 'Flat Sapphire Crystal'],
             'specs' => array_replace_recursive($commonLuminaSpecs, ['Dial & Hands' => ['Dial color' => 'Pink mother of pearl'], 'Bracelet' => ['Color' => 'Gold plated']]),
         ],
         'lumina-rose-gold' => [
@@ -63,7 +63,7 @@ function fabius_catalog(): array
             'subtitle' => 'Quartz Slim · 30mm', 'search' => 'lumina rose gold quartz slim 30mm women mother pearl bracelet',
             'description' => 'Warm rose-gold tones frame a radiant mother-of-pearl dial in an elegant 30mm silhouette designed for modern refinement.',
             'model_image' => $home . 'model-rose-gold.webp', 'collection_image' => $home . 'category-women.webp', 'hero_image' => $products . 'lumina-rose-gold-05.webp',
-            'gallery' => [$products . 'lumina-rose-gold-01.webp', $products . 'lumina-rose-gold-04.webp', $products . 'lumina-rose-gold-05.webp', $products . 'lumina-rose-gold-03.webp', $products . 'lumina-rose-gold-02.webp'], 'product_data' => ['Movement' => 'Quartz Slim', 'Case Size' => '30mm', 'Bracelet' => 'Stainless Steel', 'Water Resistance' => '5ATM', 'Glass' => 'Flat Sapphire Crystal'],
+            'gallery' => [$products . 'lumina-rose-gold-01.webp', $products . 'lumina-rose-gold-04.webp', $products . 'lumina-rose-gold-05.webp', $products . 'lumina-rose-gold-03.webp', $products . 'lumina-rose-gold-02.webp'], 'product_data' => ['Movement' => 'Quartz Slim', 'Case Size' => '30mm', 'Case Material' => 'Stainless Steel|!(Rose Gold Plated)', 'Bracelet' => 'Stainless Steel', 'Water Resistance' => '5ATM', 'Glass' => 'Flat Sapphire Crystal'],
             'specs' => array_replace_recursive($commonLuminaSpecs, ['Dial & Hands' => ['Dial color' => 'Pink mother of pearl'], 'Bracelet' => ['Color' => 'Rose gold']]),
         ],
         'lumina-silver' => [
@@ -72,7 +72,7 @@ function fabius_catalog(): array
             'subtitle' => 'Quartz Slim · 30mm', 'search' => 'lumina steel stainless silver quartz slim 30mm women mother pearl bracelet',
             'description' => 'Cool stainless steel surrounds an iridescent mother-of-pearl dial for a composed, contemporary expression of elegance.',
             'model_image' => $base . 'revisions/collections-lumina-steel.jpg', 'home_model_image' => $base . 'revisions/home-model-lumina-steel.jpg', 'collection_image' => $home . 'model-steel.webp', 'hero_image' => $products . 'lumina-steel-03.webp',
-            'gallery' => [$products . 'lumina-steel-04.webp', $products . 'lumina-steel-05.webp', $products . 'lumina-steel-03.webp', $products . 'lumina-steel-01.webp', $products . 'lumina-steel-02.webp'], 'product_data' => ['Movement' => 'Quartz Slim', 'Case Size' => '30mm', 'Bracelet' => 'Stainless Steel', 'Water Resistance' => '5ATM', 'Glass' => 'Flat Sapphire Crystal'],
+            'gallery' => [$products . 'lumina-steel-04.webp', $products . 'lumina-steel-05.webp', $products . 'lumina-steel-03.webp', $products . 'lumina-steel-01.webp', $products . 'lumina-steel-02.webp'], 'product_data' => ['Movement' => 'Quartz Slim', 'Case Size' => '30mm', 'Case Material' => 'Stainless Steel', 'Bracelet' => 'Stainless Steel', 'Water Resistance' => '5ATM', 'Glass' => 'Flat Sapphire Crystal'],
             'specs' => array_replace_recursive($commonLuminaSpecs, ['Dial & Hands' => ['Dial color' => 'Dark mother of pearl'], 'Bracelet' => ['Color' => 'Silver']]),
         ],
     ];

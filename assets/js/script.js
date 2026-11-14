@@ -213,6 +213,51 @@
       footer.addEventListener('pointermove', moveFooterLight);
     }
 
+  const resoluteCalloutPaths = [
+    {
+      strap: '50,23 50,13 36,13',
+      case: '31.2,49 24,49 24,37',
+      movement: '55.4,55 55.4,25 72,25 72,20',
+      glass: '35.2,57 19,57 19,69',
+      water: '53.1,64 53.1,80 69,80'
+    },
+    {
+      strap: '50,20 50,13 36,13',
+      case: '31.5,49.5 24,49.5 24,37',
+      movement: '55.5,55 55.5,25 72,25 72,20',
+      glass: '35.1,57 19,57 19,69',
+      water: '53.2,63.8 53.2,80 69,80'
+    },
+    {
+      strap: '50,22 50,13 36,13',
+      case: '29.9,49 24,49 24,37',
+      movement: '55.5,55 55.5,25 72,25 72,20',
+      glass: '34.8,57 19,57 19,69',
+      water: '53.2,64.7 53.2,80 69,80'
+    }
+  ];
+
+  const luminaCalloutPaths = [
+    {
+      case: '25,42 25,18 38,18',
+      movement: '42,51 67,51 67,22 72,22',
+      glass: '29,58 20,58 20,70',
+      water: '47,53 47,76 69,76'
+    },
+    {
+      case: '26,36 26,18 38,18',
+      movement: '42,44 68,44 68,22 72,22',
+      glass: '29,52 20,52 20,70',
+      water: '38,48 38,76 69,76'
+    },
+    {
+      case: '39.3,37 39.3,18 38,18',
+      movement: '54,39 70,39 70,22 73,22',
+      glass: '43,47 21,47 21,70',
+      water: '60,44 60,76 70,76'
+    }
+  ];
+
   document.querySelectorAll('.model-card').forEach((card, index) => {
     card.classList.add('model-card--' + index);
     card.addEventListener('pointermove', event => {
@@ -230,20 +275,47 @@
     const modelName = card.querySelector(':scope > span');
     if (modelName) modelName.textContent = card.dataset.modelName;
     const data = JSON.parse(card.dataset.product || '{}');
-    const labels = [
-      [`CASE ${data['Case Size'] || ''}`, data['Bracelet'] || data['Strap Material'] || 'STAINLESS STEEL'],
-      ['MOVEMENT', data.Movement || ''],
-      ['GLASS', data.Glass || ''],
-      ['WR', data['Water Resistance'] || '']
-    ];
+    const isResolute = index < resoluteCalloutPaths.length;
+    const luminaIndex = index - resoluteCalloutPaths.length;
+    const isLumina = luminaIndex >= 0 && luminaIndex < luminaCalloutPaths.length;
+    const labels = isResolute ? [
+      { feature: 'strap', heading: 'STRAP', detail: data['Strap Material'] || 'LEATHER' },
+      { feature: 'case', heading: `CASE ${data['Case Size'] || ''}`, detail: data['Case Material'] || 'STAINLESS STEEL' },
+      { feature: 'movement', heading: 'MOVEMENT', detail: data.Movement || '' },
+      { feature: 'glass', heading: 'GLASS', detail: data.Glass || '' },
+      { feature: 'water', heading: 'WR', detail: data['Water Resistance'] || '' }
+    ] : isLumina ? [
+      { feature: 'case', heading: `CASE ${data['Case Size'] || ''}`, detail: data['Case Material'] || 'STAINLESS STEEL' },
+      { feature: 'movement', heading: 'MOVEMENT', detail: data.Movement || '' },
+      { feature: 'glass', heading: 'GLASS', detail: data.Glass || '' },
+      { feature: 'water', heading: 'WR', detail: data['Water Resistance'] || '' }
+    ] : [];
     const layer = document.createElement('div');
     layer.className = 'model-tech model-tech--' + index;
+    if (isResolute || isLumina) {
+      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      svg.setAttribute('class', 'model-leaders');
+      svg.setAttribute('viewBox', '0 0 100 100');
+      svg.setAttribute('preserveAspectRatio', 'none');
+      svg.setAttribute('shape-rendering', 'geometricPrecision');
+      svg.setAttribute('aria-hidden', 'true');
+      const calloutPaths = isResolute ? resoluteCalloutPaths[index] : luminaCalloutPaths[luminaIndex];
+      Object.entries(calloutPaths).forEach(([feature, points]) => {
+        const line = document.createElementNS('http://www.w3.org/2000/svg', 'polyline');
+        line.setAttribute('class', `model-leader model-leader--${feature}`);
+        line.setAttribute('points', points);
+        line.setAttribute('vector-effect', 'non-scaling-stroke');
+        svg.appendChild(line);
+      });
+      layer.appendChild(svg);
+    }
     labels.forEach(label => {
       const callout = document.createElement('b');
+      if (label.feature) callout.dataset.feature = label.feature;
       const heading = document.createElement('strong');
       const detail = document.createElement('span');
-      heading.textContent = label[0];
-      detail.innerHTML = label[1].split('|').map(line => {
+      heading.textContent = label.heading;
+      detail.innerHTML = label.detail.split('|').map(line => {
         const emphasized = line.startsWith('!');
         const text = emphasized ? line.slice(1) : line;
         return emphasized ? '<strong>' + text + '</strong>' : text;

@@ -155,8 +155,8 @@ function fabius_editorial_pages(): array
         ],
         'shipping' => [
             'eyebrow' => 'Client Care', 'title' => 'Shipping<br>Policy', 'description' => 'Understanding how delivery works when purchasing a FABIUS timepiece.',
-            'hero' => $assets . 'revisions/editorial-shipping-premium.jpg',
-            'hero_mobile' => $assets . 'revisions/editorial-shipping-premium-mobile.jpg',
+            'hero' => $assets . 'home/hero-resolute-brown-hq.jpg',
+            'hero_mobile' => $assets . 'home/hero-resolute-brown-mobile.jpg',
             'compact' => true,
             'intro_title' => 'Purchasing Through<br><em>Our Retail Portal</em>',
             'intro' => ['The FABIUS website serves as a brand showcase and does not directly accept or fulfil orders. When you select an option to purchase a timepiece, you will be redirected to IndieKonnect, the authorised retail platform where you can view product availability, applicable charges, delivery options and estimated timelines.'],
