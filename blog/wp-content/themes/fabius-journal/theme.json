@@ -1,0 +1,36 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/theme.json",
+  "version": 3,
+  "settings": {
+    "appearanceTools": true,
+    "layout": {
+      "contentSize": "820px",
+      "wideSize": "1380px"
+    },
+    "color": {
+      "defaultPalette": false,
+      "palette": [
+        { "slug": "ink", "name": "FABIUS Ink", "color": "#101318" },
+        { "slug": "paper", "name": "FABIUS Paper", "color": "#f5f2ec" },
+        { "slug": "gold", "name": "FABIUS Gold", "color": "#b88b42" },
+        { "slug": "white", "name": "White", "color": "#ffffff" }
+      ]
+    },
+    "spacing": { "units": ["px", "rem", "em", "%", "vw"] },
+    "typography": {
+      "fluid": true,
+      "fontFamilies": [
+        { "slug": "serif", "name": "FABIUS Serif", "fontFamily": "\"Libre Baskerville\", Georgia, serif" },
+        { "slug": "sans", "name": "FABIUS Sans", "fontFamily": "Inter, Arial, sans-serif" }
+      ]
+    }
+  },
+  "styles": {
+    "color": { "background": "#f5f2ec", "text": "#101318" },
+    "typography": { "fontFamily": "Inter, Arial, sans-serif", "lineHeight": "1.7" },
+    "elements": {
+      "heading": { "typography": { "fontFamily": "\"Libre Baskerville\", Georgia, serif", "fontWeight": "400" } },
+      "link": { "color": { "text": "#785720" } }
+    }
+  }
+}
