@@ -144,6 +144,93 @@
   document.querySelector('[data-collection="next"]')?.addEventListener('click', () => showCollection(collectionIndex + 1));
   showCollection(0);
 
+  const pressCarousel = document.querySelector('.press-coverage__carousel');
+  if (pressCarousel) {
+    const pressTrack = pressCarousel.querySelector('.press-coverage__grid');
+    const pressViewport = pressCarousel.querySelector('.press-coverage__viewport');
+    const pressCards = [...pressCarousel.querySelectorAll('.press-coverage__card')];
+    const pressPrevious = pressCarousel.querySelector('[data-press="prev"]');
+    const pressNext = pressCarousel.querySelector('[data-press="next"]');
+    let pressIndex = 0;
+    let pressResizeFrame = 0;
+    let pressDragActive = false;
+    let pressDragStartX = 0;
+    let pressDragBaseOffset = 0;
+    let pressDragDelta = 0;
+    let pressDragMoved = false;
+    let suppressPressClick = false;
+
+    const pressVisibleCount = () => Math.max(1, Number.parseInt(getComputedStyle(pressCarousel).getPropertyValue('--press-visible'), 10) || 5);
+    const renderPressCarousel = () => {
+      const visibleCount = pressVisibleCount();
+      const maximumIndex = Math.max(0, pressCards.length - visibleCount);
+      pressIndex = Math.min(Math.max(0, pressIndex), maximumIndex);
+      const offset = pressCards[pressIndex]?.offsetLeft || 0;
+      pressTrack.style.transform = `translate3d(-${offset}px, 0, 0)`;
+      pressPrevious.disabled = pressIndex === 0;
+      pressNext.disabled = pressIndex === maximumIndex;
+      pressCards.forEach((card, cardIndex) => {
+        const isVisible = cardIndex >= pressIndex && cardIndex < pressIndex + visibleCount;
+        card.tabIndex = isVisible ? 0 : -1;
+        card.setAttribute('aria-hidden', String(!isVisible));
+      });
+    };
+
+    pressPrevious.addEventListener('click', () => {
+      pressIndex -= pressVisibleCount();
+      renderPressCarousel();
+    });
+    pressNext.addEventListener('click', () => {
+      pressIndex += pressVisibleCount();
+      renderPressCarousel();
+    });
+    pressViewport.addEventListener('pointerdown', event => {
+      if (event.button !== 0) return;
+      pressDragActive = true;
+      pressDragStartX = event.clientX;
+      pressDragBaseOffset = pressCards[pressIndex]?.offsetLeft || 0;
+      pressDragDelta = 0;
+      pressDragMoved = false;
+      pressViewport.classList.add('is-dragging');
+      try { pressViewport.setPointerCapture(event.pointerId); } catch {}
+    });
+    pressViewport.addEventListener('pointermove', event => {
+      if (!pressDragActive) return;
+      pressDragDelta = event.clientX - pressDragStartX;
+      if (Math.abs(pressDragDelta) > 5) pressDragMoved = true;
+      const maximumIndex = Math.max(0, pressCards.length - pressVisibleCount());
+      const maximumOffset = pressCards[maximumIndex]?.offsetLeft || 0;
+      let dragOffset = pressDragBaseOffset - pressDragDelta;
+      if (dragOffset < 0) dragOffset *= .22;
+      if (dragOffset > maximumOffset) dragOffset = maximumOffset + ((dragOffset - maximumOffset) * .22);
+      pressTrack.style.transform = `translate3d(-${dragOffset}px, 0, 0)`;
+    });
+    const finishPressDrag = event => {
+      if (!pressDragActive) return;
+      pressDragActive = false;
+      pressViewport.classList.remove('is-dragging');
+      try { pressViewport.releasePointerCapture(event.pointerId); } catch {}
+      if (event.type !== 'pointercancel' && Math.abs(pressDragDelta) > 42) {
+        pressIndex += pressDragDelta < 0 ? 1 : -1;
+      }
+      suppressPressClick = pressDragMoved;
+      renderPressCarousel();
+      window.setTimeout(() => { suppressPressClick = false; }, 0);
+    };
+    pressViewport.addEventListener('pointerup', finishPressDrag);
+    pressViewport.addEventListener('pointercancel', finishPressDrag);
+    pressViewport.addEventListener('click', event => {
+      if (!suppressPressClick) return;
+      event.preventDefault();
+      event.stopPropagation();
+    }, true);
+    window.addEventListener('resize', () => {
+      cancelAnimationFrame(pressResizeFrame);
+      pressResizeFrame = requestAnimationFrame(renderPressCarousel);
+    });
+    renderPressCarousel();
+  }
+
   const reviews = [
     { quote: '“The Resolute has a confident presence without feeling excessive. The skeleton dial makes every glance at the time feel considered.”', meta: 'Resolute Collection' },
     { quote: '“The Lumina feels beautifully balanced on the wrist. Its mother-of-pearl dial changes character as the light moves.”', meta: 'Lumina Collection' },

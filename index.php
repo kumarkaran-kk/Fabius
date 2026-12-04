@@ -19,6 +19,18 @@ $assets = [
   'feature_watch' => $imageBase . 'home/feature-watch-cutout.webp',
 ];
 
+$pressFeatures = [
+  ['name' => 'Hindustan Times', 'logo' => 'assets/images/press/hindustan-times.png', 'width' => 368, 'height' => 48, 'url' => 'https://www.hindustantimes.com/genesis/meet-fabius-the-indian-luxury-watch-house-bringing-timeless-timepieces-around-lifes-defining-moments-101796032046128-amp.html'],
+  ['name' => 'The Wire', 'logo' => 'assets/images/press/the-wire.png', 'width' => 300, 'height' => 100, 'url' => 'https://m.thewire.in/article/ptiprnews/meet-fabius-the-indian-luxury-watch-house-bringing-timeless-timepieces-around-lifes-defining-moments/amp'],
+  ['name' => 'The Tribune', 'logo' => 'assets/images/press/the-tribune.png', 'width' => 350, 'height' => 106, 'url' => 'https://www.tribuneindia.com/news/business/meet-fabius-the-indian-luxury-watch-house-bringing-timeless-timepieces-around-lifes-defining-moments/'],
+  ['name' => 'ANI', 'logo' => 'assets/images/press/ani.png', 'width' => 307, 'height' => 86, 'url' => 'https://www.aninews.in/news/business/meet-fabius-the-indian-luxury-watch-house-bringing-timeless-timepieces-around-lifes-defining-moments20261130143430/'],
+  ['name' => 'Press Trust of India', 'logo' => 'assets/images/press/press-trust-of-india.png', 'width' => 1200, 'height' => 300, 'url' => 'https://www.ptinews.com/press-release/meet-fabius-the-indian-luxury-watch-house-bringing-timeless-timepieces-around-life-s-defining-moments/4307169'],
+  ['name' => 'Lokmat Times', 'logo' => 'assets/images/press/lokmat-times.png', 'width' => 348, 'height' => 183, 'url' => 'https://www.lokmattimes.com/business/indian-luxury-watch-house-fabius-launches-timepieces-inspired-by-life-defining-moments-a001-w01/'],
+  ['name' => 'UAE Times', 'logo' => 'assets/images/press/uae-times.png', 'width' => 540, 'height' => 75, 'url' => 'https://www.uaetimes.news/news/meet-fabius-the-indian-luxury-watch-house-bringing-timeless-timepieces-around-lifes-defining-moments20261130143425/'],
+  ['name' => 'Birmingham All News Network', 'logo' => 'assets/images/press/birmingham.png', 'width' => 540, 'height' => 75, 'url' => 'https://www.birminghamallnewsnetwork.com/news/meet-fabius-the-indian-luxury-watch-house-bringing-timeless-timepieces-around-lifes-defining-moments20261130143425/'],
+  ['name' => 'White House News Time', 'logo' => 'assets/images/press/white-house-news-time.png', 'width' => 540, 'height' => 75, 'url' => 'https://www.whitehousenewstime.com/news/meet-fabius-the-indian-luxury-watch-house-bringing-timeless-timepieces-around-lifes-defining-moments20261130143425/'],
+];
+
 $heroMap = [
   ['slug' => 'resolute-blue', 'image_url' => $assets['hero_01'], 'mobile_image_url' => $assets['hero_mobile_01']],
   ['slug' => 'resolute-brown', 'image_url' => $assets['hero_02'], 'mobile_image_url' => $assets['hero_mobile_02']],
@@ -125,6 +137,30 @@ $models = array_map(function ($slug, $product) {
       <div class="feature-copy reveal">
         <h2>An Expression of Time<br>by Fabius</h2>
         <p>Every detail reflects our pursuit of precision, thoughtful design and timeless sophistication.</p><a class="button" href="house-of-fabius.php">Our Story</a>
+      </div>
+    </section>
+
+    <section class="press-coverage section-pad" aria-labelledby="press-coverage-title">
+      <div class="press-coverage__header reveal">
+        <span class="press-coverage__kicker">Featured On</span>
+        <h2 id="press-coverage-title">FABIUS in the Spotlight</h2>
+        <p class="press-coverage__subtitle">A Story Beyond the Dial.</p>
+        <p class="press-coverage__intro">As FABIUS continues to shape its journey in contemporary Indian luxury watchmaking, its vision, design philosophy and approach to timeless craftsmanship are finding their way into conversations across media and publications.</p>
+      </div>
+      <div class="press-coverage__carousel reveal">
+        <button class="press-coverage__arrow" type="button" data-press="prev" aria-label="Show previous media features"><span aria-hidden="true">&#8592;</span></button>
+        <div class="press-coverage__viewport">
+          <div class="press-coverage__grid" aria-label="Media publications featuring FABIUS" aria-live="polite">
+            <?php foreach ($pressFeatures as $feature): ?>
+              <a class="press-coverage__card" href="<?= htmlspecialchars($feature['url'], ENT_QUOTES) ?>" target="_blank" rel="noopener noreferrer" aria-label="Read the FABIUS feature on <?= htmlspecialchars($feature['name']) ?> (opens in a new tab)">
+                <span class="press-coverage__logo">
+                  <img src="<?= htmlspecialchars($feature['logo']) ?>" alt="<?= htmlspecialchars($feature['name']) ?>" width="<?= $feature['width'] ?>" height="<?= $feature['height'] ?>" loading="lazy" decoding="async">
+                </span>
+              </a>
+            <?php endforeach; ?>
+          </div>
+        </div>
+        <button class="press-coverage__arrow" type="button" data-press="next" aria-label="Show next media features"><span aria-hidden="true">&#8594;</span></button>
       </div>
     </section>
 
