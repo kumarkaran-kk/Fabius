@@ -892,6 +892,10 @@ button {
     transition: transform .62s cubic-bezier(.22, 1, .36, 1)
 }
 
+.press-coverage__grid.is-jump {
+    transition: none
+}
+
 .press-coverage__card {
     flex: 0 0 calc((100% - 72px)/5);
     min-width: 0;

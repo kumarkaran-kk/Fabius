@@ -154,7 +154,7 @@ $models = array_map(function ($slug, $product) {
             <?php foreach ($pressFeatures as $feature): ?>
               <a class="press-coverage__card" href="<?= htmlspecialchars($feature['url'], ENT_QUOTES) ?>" target="_blank" rel="noopener noreferrer" aria-label="Read the FABIUS feature on <?= htmlspecialchars($feature['name']) ?> (opens in a new tab)">
                 <span class="press-coverage__logo">
-                  <img src="<?= htmlspecialchars($feature['logo']) ?>" alt="<?= htmlspecialchars($feature['name']) ?>" width="<?= $feature['width'] ?>" height="<?= $feature['height'] ?>" loading="lazy" decoding="async">
+                  <img src="<?= htmlspecialchars($feature['logo']) ?>" alt="<?= htmlspecialchars($feature['name']) ?>" width="<?= $feature['width'] ?>" height="<?= $feature['height'] ?>" loading="eager" decoding="async">
                 </span>
               </a>
             <?php endforeach; ?>

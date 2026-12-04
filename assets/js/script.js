@@ -148,73 +148,146 @@
   if (pressCarousel) {
     const pressTrack = pressCarousel.querySelector('.press-coverage__grid');
     const pressViewport = pressCarousel.querySelector('.press-coverage__viewport');
-    const pressCards = [...pressCarousel.querySelectorAll('.press-coverage__card')];
+    const pressOriginalCards = [...pressCarousel.querySelectorAll('.press-coverage__card')];
     const pressPrevious = pressCarousel.querySelector('[data-press="prev"]');
     const pressNext = pressCarousel.querySelector('[data-press="next"]');
+    const pressCloneCount = Math.min(5, pressOriginalCards.length);
+    const pressPrefix = document.createDocumentFragment();
+    const pressSuffix = document.createDocumentFragment();
+
+    pressOriginalCards.slice(-pressCloneCount).forEach(card => {
+      const clone = card.cloneNode(true);
+      clone.dataset.pressClone = 'true';
+      clone.querySelector('img')?.setAttribute('loading', 'eager');
+      pressPrefix.append(clone);
+    });
+    pressOriginalCards.slice(0, pressCloneCount).forEach(card => {
+      const clone = card.cloneNode(true);
+      clone.dataset.pressClone = 'true';
+      clone.querySelector('img')?.setAttribute('loading', 'eager');
+      pressSuffix.append(clone);
+    });
+    pressTrack.prepend(pressPrefix);
+    pressTrack.append(pressSuffix);
+
+    const pressCards = [...pressTrack.querySelectorAll('.press-coverage__card')];
+    const pressOriginalCount = pressOriginalCards.length;
     let pressIndex = 0;
+    let pressPhysicalIndex = pressCloneCount;
     let pressResizeFrame = 0;
+    let pressTransitionTimer = 0;
+    let pressTransitioning = false;
     let pressDragActive = false;
     let pressDragStartX = 0;
     let pressDragBaseOffset = 0;
     let pressDragDelta = 0;
     let pressDragMoved = false;
+    let pressDragCaptured = false;
     let suppressPressClick = false;
+    const reducePressMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     const pressVisibleCount = () => Math.max(1, Number.parseInt(getComputedStyle(pressCarousel).getPropertyValue('--press-visible'), 10) || 5);
-    const renderPressCarousel = () => {
+    const pressOffsetAt = index => pressCards[index]?.offsetLeft || 0;
+    const updatePressAccessibility = () => {
       const visibleCount = pressVisibleCount();
-      const maximumIndex = Math.max(0, pressCards.length - visibleCount);
-      pressIndex = Math.min(Math.max(0, pressIndex), maximumIndex);
-      const offset = pressCards[pressIndex]?.offsetLeft || 0;
-      pressTrack.style.transform = `translate3d(-${offset}px, 0, 0)`;
-      pressPrevious.disabled = pressIndex === 0;
-      pressNext.disabled = pressIndex === maximumIndex;
+      const hasOverflow = pressOriginalCount > visibleCount;
+      pressPrevious.disabled = !hasOverflow;
+      pressNext.disabled = !hasOverflow;
       pressCards.forEach((card, cardIndex) => {
-        const isVisible = cardIndex >= pressIndex && cardIndex < pressIndex + visibleCount;
+        const isVisible = cardIndex >= pressPhysicalIndex && cardIndex < pressPhysicalIndex + visibleCount;
         card.tabIndex = isVisible ? 0 : -1;
         card.setAttribute('aria-hidden', String(!isVisible));
       });
     };
 
+    const setPressPosition = (animate = true) => {
+      if (!animate) pressTrack.classList.add('is-jump');
+      pressTrack.style.transform = `translate3d(-${pressOffsetAt(pressPhysicalIndex)}px, 0, 0)`;
+      updatePressAccessibility();
+      if (!animate) {
+        pressTrack.getBoundingClientRect();
+        pressTrack.classList.remove('is-jump');
+      }
+    };
+
+    const finishPressTransition = () => {
+      if (!pressTransitioning) return;
+      window.clearTimeout(pressTransitionTimer);
+      pressTransitioning = false;
+      if (pressPhysicalIndex < pressCloneCount || pressPhysicalIndex >= pressCloneCount + pressOriginalCount) {
+        pressPhysicalIndex = pressCloneCount + pressIndex;
+        setPressPosition(false);
+      } else {
+        updatePressAccessibility();
+      }
+    };
+
+    const movePressCarousel = direction => {
+      if (pressTransitioning || pressOriginalCount <= pressVisibleCount()) return;
+      pressIndex = (pressIndex + direction + pressOriginalCount) % pressOriginalCount;
+      if (reducePressMotion) {
+        pressPhysicalIndex = pressCloneCount + pressIndex;
+        setPressPosition(false);
+        return;
+      }
+      pressPhysicalIndex += direction;
+      pressTransitioning = true;
+      setPressPosition(true);
+      window.clearTimeout(pressTransitionTimer);
+      pressTransitionTimer = window.setTimeout(finishPressTransition, 720);
+    };
+
+    pressTrack.addEventListener('transitionend', event => {
+      if (event.propertyName === 'transform') finishPressTransition();
+    });
+
     pressPrevious.addEventListener('click', () => {
-      pressIndex -= pressVisibleCount();
-      renderPressCarousel();
+      movePressCarousel(-1);
     });
     pressNext.addEventListener('click', () => {
-      pressIndex += pressVisibleCount();
-      renderPressCarousel();
+      movePressCarousel(1);
     });
     pressViewport.addEventListener('pointerdown', event => {
-      if (event.button !== 0) return;
+      if (event.button !== 0 || pressTransitioning) return;
       pressDragActive = true;
       pressDragStartX = event.clientX;
-      pressDragBaseOffset = pressCards[pressIndex]?.offsetLeft || 0;
+      pressDragBaseOffset = pressOffsetAt(pressPhysicalIndex);
       pressDragDelta = 0;
       pressDragMoved = false;
-      pressViewport.classList.add('is-dragging');
-      try { pressViewport.setPointerCapture(event.pointerId); } catch {}
+      pressDragCaptured = false;
     });
     pressViewport.addEventListener('pointermove', event => {
       if (!pressDragActive) return;
       pressDragDelta = event.clientX - pressDragStartX;
-      if (Math.abs(pressDragDelta) > 5) pressDragMoved = true;
-      const maximumIndex = Math.max(0, pressCards.length - pressVisibleCount());
-      const maximumOffset = pressCards[maximumIndex]?.offsetLeft || 0;
+      if (Math.abs(pressDragDelta) > 5 && !pressDragMoved) {
+        pressDragMoved = true;
+        pressViewport.classList.add('is-dragging');
+        try {
+          pressViewport.setPointerCapture(event.pointerId);
+          pressDragCaptured = true;
+        } catch {}
+      }
       let dragOffset = pressDragBaseOffset - pressDragDelta;
-      if (dragOffset < 0) dragOffset *= .22;
-      if (dragOffset > maximumOffset) dragOffset = maximumOffset + ((dragOffset - maximumOffset) * .22);
+      const previousOffset = pressOffsetAt(pressPhysicalIndex - 1);
+      const nextOffset = pressOffsetAt(pressPhysicalIndex + 1);
+      if (dragOffset < previousOffset) dragOffset = previousOffset + ((dragOffset - previousOffset) * .22);
+      if (dragOffset > nextOffset) dragOffset = nextOffset + ((dragOffset - nextOffset) * .22);
       pressTrack.style.transform = `translate3d(-${dragOffset}px, 0, 0)`;
     });
     const finishPressDrag = event => {
       if (!pressDragActive) return;
       pressDragActive = false;
       pressViewport.classList.remove('is-dragging');
-      try { pressViewport.releasePointerCapture(event.pointerId); } catch {}
+      if (pressDragCaptured) {
+        try { pressViewport.releasePointerCapture(event.pointerId); } catch {}
+      }
+      pressDragCaptured = false;
       if (event.type !== 'pointercancel' && Math.abs(pressDragDelta) > 42) {
-        pressIndex += pressDragDelta < 0 ? 1 : -1;
+        movePressCarousel(pressDragDelta < 0 ? 1 : -1);
+      } else {
+        setPressPosition(true);
       }
       suppressPressClick = pressDragMoved;
-      renderPressCarousel();
       window.setTimeout(() => { suppressPressClick = false; }, 0);
     };
     pressViewport.addEventListener('pointerup', finishPressDrag);
@@ -226,9 +299,14 @@
     }, true);
     window.addEventListener('resize', () => {
       cancelAnimationFrame(pressResizeFrame);
-      pressResizeFrame = requestAnimationFrame(renderPressCarousel);
+      pressResizeFrame = requestAnimationFrame(() => {
+        pressTransitioning = false;
+        window.clearTimeout(pressTransitionTimer);
+        pressPhysicalIndex = pressCloneCount + pressIndex;
+        setPressPosition(false);
+      });
     });
-    renderPressCarousel();
+    setPressPosition(false);
   }
 
   const reviews = [
