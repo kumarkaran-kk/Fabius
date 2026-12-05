@@ -907,7 +907,7 @@ button {
     padding: 26px 22px;
     color: #171717;
     background: rgba(255, 255, 255, .88);
-    border: 1px solid rgba(24, 24, 24, .1);
+    /* border: 1px solid rgba(24, 24, 24, .1); */
     box-shadow: 0 10px 34px rgba(24, 20, 14, .045);
     transition: transform .35s ease, border-color .35s ease, box-shadow .35s ease, background-color .35s ease
 }

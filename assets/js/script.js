@@ -184,6 +184,9 @@
     let pressDragMoved = false;
     let pressDragCaptured = false;
     let suppressPressClick = false;
+    let pressAutoTimer = 0;
+    let pressAutoPaused = false;
+    const pressAutoDelay = 3000;
     const reducePressMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     const pressVisibleCount = () => Math.max(1, Number.parseInt(getComputedStyle(pressCarousel).getPropertyValue('--press-visible'), 10) || 5);
@@ -237,18 +240,51 @@
       pressTransitionTimer = window.setTimeout(finishPressTransition, 720);
     };
 
+    const stopPressAutoplay = () => {
+      window.clearTimeout(pressAutoTimer);
+      pressAutoTimer = 0;
+    };
+
+    const startPressAutoplay = () => {
+      stopPressAutoplay();
+      if (reducePressMotion || pressAutoPaused || document.hidden || pressOriginalCount <= pressVisibleCount()) return;
+      pressAutoTimer = window.setTimeout(() => {
+        movePressCarousel(1);
+        startPressAutoplay();
+      }, pressAutoDelay);
+    };
+
+    const pausePressAutoplay = () => {
+      pressAutoPaused = true;
+      stopPressAutoplay();
+    };
+
+    const resumePressAutoplay = () => {
+      pressAutoPaused = false;
+      startPressAutoplay();
+    };
+
     pressTrack.addEventListener('transitionend', event => {
       if (event.propertyName === 'transform') finishPressTransition();
     });
 
     pressPrevious.addEventListener('click', () => {
       movePressCarousel(-1);
+      startPressAutoplay();
     });
     pressNext.addEventListener('click', () => {
       movePressCarousel(1);
+      startPressAutoplay();
+    });
+    pressCarousel.addEventListener('pointerenter', pausePressAutoplay);
+    pressCarousel.addEventListener('pointerleave', resumePressAutoplay);
+    pressCarousel.addEventListener('focusin', pausePressAutoplay);
+    pressCarousel.addEventListener('focusout', event => {
+      if (!pressCarousel.contains(event.relatedTarget)) resumePressAutoplay();
     });
     pressViewport.addEventListener('pointerdown', event => {
       if (event.button !== 0 || pressTransitioning) return;
+      pausePressAutoplay();
       pressDragActive = true;
       pressDragStartX = event.clientX;
       pressDragBaseOffset = pressOffsetAt(pressPhysicalIndex);
@@ -289,6 +325,7 @@
       }
       suppressPressClick = pressDragMoved;
       window.setTimeout(() => { suppressPressClick = false; }, 0);
+      if (!pressCarousel.matches(':hover') && !pressCarousel.contains(document.activeElement)) resumePressAutoplay();
     };
     pressViewport.addEventListener('pointerup', finishPressDrag);
     pressViewport.addEventListener('pointercancel', finishPressDrag);
@@ -304,9 +341,15 @@
         window.clearTimeout(pressTransitionTimer);
         pressPhysicalIndex = pressCloneCount + pressIndex;
         setPressPosition(false);
+        startPressAutoplay();
       });
     });
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) stopPressAutoplay();
+      else startPressAutoplay();
+    });
     setPressPosition(false);
+    startPressAutoplay();
   }
 
   const reviews = [
