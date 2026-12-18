@@ -1,6 +1,9 @@
 <?php
 require_once __DIR__ . '/data/catalog.php';
 $catalog = fabius_catalog();
+// Temporary Christmas campaign: set false to remove all seasonal markup/assets.
+$christmasEnabled = true;
+$christmasEnabled = $christmasEnabled && time() < strtotime('2027-01-01 00:00:00 Asia/Kolkata');
 $imageBase = 'assets/images/shoot/';
 $sitePath = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '/')), '/');
 $cssAssetUrl = static fn(string $path): string => ($sitePath === '' ? '' : $sitePath) . '/' . ltrim($path, '/');
@@ -67,6 +70,7 @@ $models = array_map(function ($slug, $product) {
   <link rel="stylesheet" href="assets/css/header.css">
   <link rel="stylesheet" href="assets/css/footer.css">
   <link rel="stylesheet" href="assets/css/brand-accents.css">
+  <?php if ($christmasEnabled): ?><link rel="stylesheet" href="assets/css/christmas.css?v=1"><?php endif; ?>
 </head>
 
 <body>
@@ -178,7 +182,9 @@ $models = array_map(function ($slug, $product) {
   </main>
 
   <?php require __DIR__ . '/includes/footer.php'; ?>
+  <?php if ($christmasEnabled): require __DIR__ . '/includes/christmas.php'; endif; ?>
   <script src="assets/js/script.js"></script>
+  <?php if ($christmasEnabled): ?><script src="assets/js/christmas.js?v=3" defer></script><?php endif; ?>
 </body>
 
 </html>
