@@ -20,7 +20,7 @@ function fabius_catalog(): array
     return [
         'resolute-black' => [
             'name' => 'Resolute Black', 'collection' => 'Resolute', 'tone' => 'Black', 'audience' => 'men', 'price' => '₹1,15,479',
-            'retail_url' => 'https://www.indiekonnect.com/shop/product/24',
+            'retail_url' => 'https://www.indiekonnect.com/product/fabius-resolute-black-5002610/',
             'subtitle' => 'Automatic · 42mm · Leather', 'search' => 'resolute black automatic skeleton leather stainless steel men',
             'description' => 'Bold 42mm skeleton watch with exposed mechanics, sapphire crystal and a black leather strap. Built for strength, precision and the man who thrives under pressure.',
             'model_image' => $home . 'model-black.webp', 'home_model_image' => $home . 'model-resolute-black.png', 'collection_image' => $home . 'collection-brown.webp', 'collection_card_image' => $base . 'revisions/collections-resolute-black.jpg', 'hero_image' => $home . 'hero-03.webp',
@@ -30,7 +30,7 @@ function fabius_catalog(): array
         ],
         'resolute-blue' => [
             'name' => 'Resolute Blue', 'collection' => 'Resolute', 'tone' => 'Blue', 'audience' => 'men', 'price' => '₹1,15,479',
-            'retail_url' => 'https://www.indiekonnect.com/shop/product/26',
+            'retail_url' => 'https://www.indiekonnect.com/product/fabius-resolute-blue-5002612/',
             'subtitle' => 'Automatic · 42mm · Leather', 'search' => 'resolute blue automatic skeleton leather stainless steel men nautical',
             'description' => 'A bold 42mm skeleton watch with nautical blue accents, exposed mechanics and a textured leather strap. Made for strength, precision and adventure.',
             'model_image' => $home . 'model-blue.webp', 'home_model_image' => $home . 'model-resolute-blue.png', 'collection_image' => $home . 'collection-blue.webp', 'collection_card_image' => $base . 'revisions/collections-resolute-blue.jpg', 'hero_image' => $products . 'resolute-blue-03.webp',
@@ -40,7 +40,7 @@ function fabius_catalog(): array
         ],
         'resolute-brown' => [
             'name' => 'Resolute Brown', 'collection' => 'Resolute', 'tone' => 'Brown', 'audience' => 'men', 'price' => '₹1,17,453',
-            'retail_url' => 'https://www.indiekonnect.com/shop/product/25',
+            'retail_url' => 'https://www.indiekonnect.com/product/fabius-resolute-brown-gold-plated-5002611/',
             'subtitle' => 'Automatic · 42mm · Gold Plated', 'search' => 'resolute brown automatic skeleton leather gold plated men',
             'description' => 'A vintage-inspired 42mm skeleton watch with a golden bezel, exposed movement and a rich brown leather strap. Built for endurance and timeless style.',
             'model_image' => $home . 'model-brown.webp', 'home_model_image' => $home . 'model-resolute-brown.png', 'collection_image' => $home . 'collection-black.webp', 'collection_card_image' => $base . 'revisions/collections-resolute-brown.jpg', 'hero_image' => $home . 'hero-02.webp',
@@ -50,7 +50,7 @@ function fabius_catalog(): array
         ],
         'lumina-gold' => [
             'name' => 'Lumina Gold', 'collection' => 'Lumina', 'tone' => 'Gold', 'audience' => 'women', 'price' => '₹90,804',
-            'retail_url' => 'https://www.indiekonnect.com/shop/product/23',
+            'retail_url' => 'https://www.indiekonnect.com/product/fabius-lumina-gold-gold-plated-3002612/',
             'subtitle' => 'Quartz Slim · 30mm', 'search' => 'lumina gold quartz slim 30mm women mother pearl bracelet',
             'description' => 'A luminous gold-plated 30mm timepiece with a mother-of-pearl dial, crystal hour markers, and refined integrated bracelet.',
             'model_image' => $home . 'model-gold.webp', 'collection_image' => $home . 'model-gold.webp', 'hero_image' => $products . 'lumina-gold-01.webp',
@@ -59,7 +59,7 @@ function fabius_catalog(): array
         ],
         'lumina-rose-gold' => [
             'name' => 'Lumina Rose Gold', 'collection' => 'Lumina', 'tone' => 'Rose Gold', 'audience' => 'women', 'price' => '₹90,804',
-            'retail_url' => 'https://www.indiekonnect.com/shop/product/21',
+            'retail_url' => 'https://www.indiekonnect.com/product/fabius-lumina-rose-gold-3002610/',
             'subtitle' => 'Quartz Slim · 30mm', 'search' => 'lumina rose gold quartz slim 30mm women mother pearl bracelet',
             'description' => 'Warm rose-gold tones frame a radiant mother-of-pearl dial in an elegant 30mm silhouette designed for modern refinement.',
             'model_image' => $home . 'model-rose-gold.webp', 'collection_image' => $home . 'category-women.webp', 'hero_image' => $products . 'lumina-rose-gold-05.webp',
@@ -68,7 +68,7 @@ function fabius_catalog(): array
         ],
         'lumina-silver' => [
             'name' => 'Lumina Steel', 'collection' => 'Lumina', 'tone' => 'Steel', 'audience' => 'women', 'price' => '₹89,817',
-            'retail_url' => 'https://www.indiekonnect.com/shop/product/22',
+            'retail_url' => 'https://www.indiekonnect.com/product/fabius-lumina-steel-3002611/',
             'subtitle' => 'Quartz Slim · 30mm', 'search' => 'lumina steel stainless silver quartz slim 30mm women mother pearl bracelet',
             'description' => 'Cool stainless steel surrounds an iridescent mother-of-pearl dial for a composed, contemporary expression of elegance.',
             'model_image' => $base . 'revisions/collections-lumina-steel.jpg', 'home_model_image' => $base . 'revisions/home-model-lumina-steel.jpg', 'collection_image' => $home . 'model-steel.webp', 'hero_image' => $products . 'lumina-steel-03.webp',
